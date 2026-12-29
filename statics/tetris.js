@@ -109,14 +109,39 @@
       pausedSub: "Press P or click Resume.",
       gameOverTitle: "Game Over",
       gameOverSub: "Press Enter or click Restart."
+    },
+    es: {
+      eyebrow: "Easter Egg Desbloqueado · ↑↑↓↓←→←→BA",
+      title: "Tetris",
+      closeAria: "Cerrar Tetris",
+      next: "Siguiente",
+      score: "Puntos",
+      best: "Récord",
+      lines: "Líneas",
+      level: "Nivel",
+      controls: "Controles",
+      ctrlMove: "Mover",
+      ctrlRotate: "Girar",
+      ctrlSoft: "Bajar",
+      ctrlHard: "Caída rápida",
+      ctrlPause: "Pausar",
+      pause: "Pausar",
+      resume: "Reanudar",
+      restart: "Reiniciar",
+      pausedTitle: "Pausado",
+      pausedSub: "Presiona P o haz clic en Reanudar.",
+      gameOverTitle: "Fin del juego",
+      gameOverSub: "Presiona Enter o haz clic en Reiniciar."
     }
   };
 
   function getLang() {
     if (window.CV_I18N && typeof window.CV_I18N.getLang === "function") {
-      return window.CV_I18N.getLang() === "en" ? "en" : "pt";
+      var l = window.CV_I18N.getLang();
+      return (l === "en" || l === "es") ? l : "pt";
     }
-    return document.documentElement.getAttribute("data-lang") === "en" ? "en" : "pt";
+    var attr = document.documentElement.getAttribute("data-lang");
+    return (attr === "en" || attr === "es") ? attr : "pt";
   }
 
   function getLabels() {

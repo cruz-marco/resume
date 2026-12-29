@@ -338,6 +338,86 @@
       flex-shrink: 0;
     }
 
+    /* Switch de 3 posições para seleção de idioma (PT / EN / ES) */
+    .lang-switch {
+      position: relative;
+      display: inline-grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: stretch;
+      height: 36px;
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface-alt);
+      flex-shrink: 0;
+    }
+
+    .lang-switch-thumb {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 3px;
+      width: calc((100% - 6px) / 3);
+      border-radius: calc(var(--radius-sm) - 3px);
+      background: var(--accent);
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), background-color var(--transition);
+      pointer-events: none;
+    }
+
+    .lang-switch[data-active-index="0"] .lang-switch-thumb {
+      transform: translateX(0%);
+    }
+
+    .lang-switch[data-active-index="1"] .lang-switch-thumb {
+      transform: translateX(100%);
+    }
+
+    .lang-switch[data-active-index="2"] .lang-switch-thumb {
+      transform: translateX(200%);
+    }
+
+    .lang-switch-btn {
+      position: relative;
+      z-index: 1;
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding: 0 9px;
+      border-radius: calc(var(--radius-sm) - 3px);
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: color var(--transition);
+      min-width: 34px;
+    }
+
+    .lang-switch-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .lang-switch-btn.is-active {
+      color: var(--accent-ink);
+    }
+
+    .lang-switch-btn:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: -1px;
+    }
+
+    .mobile-drawer-actions .lang-switch-mobile {
+      flex: 1 1 100%;
+      height: 40px;
+    }
+
+    .mobile-drawer-actions .lang-switch-mobile .lang-switch-btn {
+      font-size: 0.84rem;
+    }
+
     .mobile-menu-btn {
       display: none;
       width: 38px;

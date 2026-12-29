@@ -1,7 +1,7 @@
 "use strict";
 
 /* ============================================================================
-   INTERNACIONALIZAÇÃO (PT-BR / EN)
+   INTERNACIONALIZAÇÃO (PT-BR / EN / ES)
    Centraliza strings de interface, metadados de seções e troca de idioma.
    ============================================================================ */
 (function () {
@@ -15,9 +15,7 @@
       skipLink: "Pular para o conteúdo principal",
       brandAria: "Voltar ao início do currículo",
       navAria: "Navegação principal do currículo",
-      langToggleLabel: "EN",
-      langToggleLabelMobile: "English",
-      langToggleAria: "Switch to English",
+      langSwitchAria: "Selecionar idioma",
       viewFull: "Completa",
       viewSummary: "Resumida",
       viewFullAria: "Ver versão completa",
@@ -147,9 +145,7 @@
       skipLink: "Skip to main content",
       brandAria: "Back to top of resume",
       navAria: "Main resume navigation",
-      langToggleLabel: "PT",
-      langToggleLabelMobile: "Português",
-      langToggleAria: "Mudar para Português",
+      langSwitchAria: "Select language",
       viewFull: "Full",
       viewSummary: "Summary",
       viewFullAria: "View full version",
@@ -271,15 +267,145 @@
         footerLeft: "Summary version (3 pages)",
         footerUpdated: "Last updated:"
       }
+    },
+    es: {
+      htmlLang: "es",
+      pageTitle: "Marco Antônio da Silva Cruz — Currículum Digital Interactivo",
+      metaDescription: "Currículum digital interactivo de Marco Antônio da Silva Cruz — Ingeniería de Soluciones y Datos, Automatización (RPA), ITAM, Observabilidad, Infraestructura Híbrida y Gestión Ágil de Proyectos.",
+      skipLink: "Saltar al contenido principal",
+      brandAria: "Volver al inicio del currículum",
+      navAria: "Navegación principal del currículum",
+      langSwitchAria: "Seleccionar idioma",
+      viewFull: "Completa",
+      viewSummary: "Resumida",
+      viewFullAria: "Ver versión completa",
+      viewSummaryAria: "Ver versión resumida",
+      viewFullMobile: "Ver versión completa",
+      viewSummaryMobile: "Ver versión resumida",
+      toggleAllAria: "Expandir o contraer todas las secciones",
+      collapseAll: "Contraer todo",
+      expandAll: "Expandir todo",
+      themeBtnAriaLight: "Activar tema claro",
+      themeBtnAriaDark: "Activar tema oscuro",
+      themeLight: "Claro",
+      themeDark: "Oscuro",
+      printBtnAria: "Imprimir o guardar currículum en PDF",
+      printLabel: "PDF / Imprimir",
+      printLabelMobile: "Imprimir / Guardar PDF",
+      mobileMenuOpenAria: "Abrir menú de navegación",
+      mobileMenuCloseAria: "Cerrar menú de navegación",
+      summaryRegionAria: "Versión resumida imprimible del currículum (3 páginas)",
+      backToTopAria: "Volver al inicio de la página",
+      backToTop: "Volver arriba",
+      updatedLabel: "Actualizado en:",
+      heroLanguagesLine: "Portugués (Nativo) · Inglés (Avanzado · B2) · Español (Intermedio)",
+      heroPillarsAria: "Principales áreas de actuación",
+      heroPhotoAriaPrefix: "Espacio reservado para la fotografía de ",
+      heroPhotoAltPrefix: "Fotografía de ",
+      ctaContact: "Ponerse en contacto",
+      ctaProjects: "Explorar proyectos",
+      ctaCerts: "Ver certificaciones",
+      sectionsMeta: [
+        { id: "perfil", index: "01", navLabel: "Perfil", title: "Presentación y Perfil Profesional", subtitle: "Resumen de trayectoria, visión técnica y diferenciales", defaultOpen: true },
+        { id: "contato", index: "02", navLabel: "Contacto", title: "Información de Contacto y Perfiles", subtitle: "Canales directos, disponibilidad y enlaces profesionales", defaultOpen: true },
+        { id: "competencias", index: "03", navLabel: "Competencias", title: "Competencias, Habilidades e Idiomas", subtitle: "Organizadas por área técnica, gestión e idiomas", defaultOpen: true },
+        { id: "experiencia", index: "04", navLabel: "Experiencia", title: "Experiencia Profesional", subtitle: "Línea de tiempo en orden cronológico inverso", defaultOpen: true },
+        { id: "projetos", index: "05", navLabel: "Proyectos", title: "Proyectos Profesionales y Académicos", subtitle: "Entregas prácticas en datos, automatización e infraestructura", defaultOpen: true },
+        { id: "formacao", index: "06", navLabel: "Formación", title: "Formación Académica", subtitle: "Pregrado y posgrado (orden cronológico inverso)", defaultOpen: true },
+        { id: "certificacoes", index: "07", navLabel: "Certificaciones", title: "Cursos y Certificaciones", subtitle: "Certificaciones profesionales, formación libre, idiomas y cursos", defaultOpen: true }
+      ],
+      counts: {
+        contato: (n) => `${n} canales`,
+        competencias: (n) => `${n} grupos`,
+        experiencia: (n) => `${n} registros`,
+        projetos: (n) => `${n} elementos`,
+        formacao: (n) => `${n} títulos`,
+        certificacoes: (n) => `${n} registros`
+      },
+      differentialsTitle: "Diferenciales Consolidados",
+      differentialsAria: "Principales diferenciales",
+      copyLabel: "Copiar",
+      copiedLabel: "Copiado",
+      copyAriaPrefix: "Copiar ",
+      toastCopiedPrefix: "Copiado: ",
+      toastCopyFailed: "No se pudo copiar automáticamente.",
+      toastLangChanged: "Idioma cambiado a Español.",
+      skillsFilterAria: "Filtrar competencias por categoría",
+      skillsAll: "Todas",
+      skillsLegendTitle: "Referencia de niveles (autoevaluación profesional, sin barras porcentuales):",
+      levelAdvanced: "Avanzado",
+      levelIntermediate: "Intermedio",
+      levelBasic: "Básico",
+      levelUndeclared: "Sin nivel declarado",
+      languagesTitle: "Idiomas",
+      projectsFilterAria: "Filtrar proyectos por contexto",
+      projectsAll: "Todos",
+      projectObjective: "Objetivo:",
+      projectRole: "Participación:",
+      projectResults: "Resultados:",
+      projectLinkLabel: "Ver proyecto",
+      projectNoLink: "Proyecto corporativo / académico sin enlace público disponible.",
+      certsFilterAria: "Filtrar certificaciones por tipo",
+      certsAll: "Todos",
+      certTypes: [
+        "Certificación Profesional",
+        "Formación Libre / Especialización",
+        "Dominio de Idiomas",
+        "Curso Libre / Capacitación"
+      ],
+      certTypeProfessional: "Certificación Profesional",
+      certTypeProgram: "Formación Libre / Especialización",
+      certTypeLanguage: "Dominio de Idiomas",
+      certTypeCourse: "Curso Libre / Capacitación",
+      certVerified: "Comprobado",
+      certUnverified: "No confirmado",
+      certDate: "Fecha:",
+      certHours: "Carga:",
+      certValidity: "Vigencia:",
+      certCodePrefix: "Registro:",
+      certVerifyLink: "Verificar credencial oficial",
+      certCriteriaNote: "<strong>Criterio de organización:</strong> Certificaciones profesionales, formación libre, evaluación de dominio de idiomas y cursos libres / capacitaciones están explícitamente separados y ordenados en orden cronológico inverso dentro de cada categoría. Ningún certificado listado presenta fecha de vencimiento.",
+      printFilenamePrefix: "Marco_Antonio_da_Silva_Cruz_Curriculum_",
+      printSuffixFull: "Completo",
+      printSuffixSummary: "Resumido",
+      summary: {
+        toolbarTitle: "Versión resumida (vista previa A4 · 3 páginas)",
+        toolbarDesc: "— ideal para envío rápido e impresión.",
+        backToFull: "Volver a la versión completa",
+        printBtn: "Imprimir / Guardar PDF",
+        pageLabel: (n) => `Página ${n} de 3 · Vista previa A4`,
+        runningPage2: "Currículum Resumido · Experiencia y Proyectos",
+        runningPage3: "Currículum Resumido · Formación y Certificaciones",
+        secProfile: "Perfil Profesional",
+        secSkills: "Competencias Técnicas e Idiomas",
+        secExp: "Experiencia Profesional",
+        secProj: "Proyectos Profesionales y Académicos",
+        secEdu: "Formación Académica",
+        secCerts: "Certificaciones y Formaciones Destacadas",
+        skillsNoteWithBasic: "Los elementos en <strong>negrita</strong> indican nivel Avanzado; los demás corresponden a niveles Intermedio, Básico o sin nivel declarado.",
+        skillsNoteNoBasic: "Los elementos en <strong>negrita</strong> indican nivel Avanzado; los demás corresponden al nivel Intermedio (o sin nivel declarado). Los conocimientos básicos figuran en la versión completa.",
+        stackLabel: "Stack / Enfoque:",
+        techLabel: "Tecnologías:",
+        roleLabel: "Participación:",
+        resultsLabel: "Resultados:",
+        repoPrefix: "Repositorio: ",
+        dateLabel: "Fecha:",
+        regPrefix: "Reg.: ",
+        verifyLink: "Verificar credencial oficial",
+        certsSubtitle: (total) => `Selección de las principales certificaciones profesionales, formación libre, dominio de inglés y cursos estratégicos (la versión completa contiene los ${total} registros).`,
+        remainingNote: (picked, rem) => `<strong>Historial completo de calificaciones:</strong> Además de las ${picked} credenciales principales anteriores, la versión completa de este currículum reúne otros ${rem} cursos libres y capacitaciones verificables (incluyendo módulos de LGPD/Protección de Datos, Compliance, SQL, Python, Java, Machine Learning, Gestión de Riesgos ISO 31000, Gestión de Contratos y Documentos), todos sin vencimiento informado.`,
+        footerLeft: "Versión resumida (3 páginas)",
+        footerUpdated: "Actualizado en:"
+      }
     }
   };
 
   function resolveInitialLang() {
     var attr = document.documentElement.getAttribute("data-lang");
-    if (attr === "en" || attr === "pt") return attr;
+    if (attr === "en" || attr === "es" || attr === "pt") return attr;
     try {
       var saved = localStorage.getItem(LANG_KEY);
-      if (saved === "en" || saved === "pt") return saved;
+      if (saved === "en" || saved === "es" || saved === "pt") return saved;
     } catch (e) {
       // Ignore storage errors
     }
@@ -293,13 +419,19 @@
   }
 
   function getStrings(lang) {
-    return UI_STRINGS[lang === "en" ? "en" : "pt"];
+    var resolved = lang || currentLang;
+    if (resolved === "en") return UI_STRINGS.en;
+    if (resolved === "es") return UI_STRINGS.es;
+    return UI_STRINGS.pt;
   }
 
   function getResumeData(lang) {
     var resolved = lang || currentLang;
     if (resolved === "en" && typeof RESUME_DATA_EN !== "undefined") {
       return RESUME_DATA_EN;
+    }
+    if (resolved === "es" && typeof RESUME_DATA_ES !== "undefined") {
+      return RESUME_DATA_ES;
     }
     return typeof RESUME_DATA !== "undefined" ? RESUME_DATA : null;
   }
@@ -309,11 +441,14 @@
     if (resolved === "en" && typeof SUMMARY_CONFIG_EN !== "undefined") {
       return SUMMARY_CONFIG_EN;
     }
+    if (resolved === "es" && typeof SUMMARY_CONFIG_ES !== "undefined") {
+      return SUMMARY_CONFIG_ES;
+    }
     return typeof SUMMARY_CONFIG !== "undefined" ? SUMMARY_CONFIG : null;
   }
 
   function setLang(lang, options) {
-    var resolved = lang === "en" ? "en" : "pt";
+    var resolved = (lang === "en" || lang === "es") ? lang : "pt";
     var opts = options || {};
     var changed = resolved !== currentLang;
     currentLang = resolved;

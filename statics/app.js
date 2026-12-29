@@ -90,15 +90,7 @@ function updateStaticChrome() {
   const mainNav = document.querySelector("header.top-nav nav");
   if (mainNav) mainNav.setAttribute("aria-label", t.navAria);
 
-  const btnLang = document.getElementById("btn-lang-toggle");
-  const langLabel = document.getElementById("lang-toggle-label");
-  if (btnLang) btnLang.setAttribute("aria-label", t.langToggleAria);
-  if (langLabel) langLabel.textContent = t.langToggleLabel;
-
-  const btnLangMobile = document.getElementById("btn-lang-toggle-mobile");
-  const langLabelMobile = document.getElementById("lang-toggle-label-mobile");
-  if (btnLangMobile) btnLangMobile.setAttribute("aria-label", t.langToggleAria);
-  if (langLabelMobile) langLabelMobile.textContent = t.langToggleLabelMobile;
+  updateLangSwitchUI(lang);
 
   const btnToggleAll = document.getElementById("btn-toggle-all");
   if (btnToggleAll) btnToggleAll.setAttribute("aria-label", t.toggleAllAria);
@@ -662,17 +654,31 @@ function initTheme() {
   }
 }
 
-/* Seletor de idioma contextual PT / EN */
-function initLanguageSwitcher() {
-  const toggleLang = () => {
-    const next = getLang() === "en" ? "pt" : "en";
-    window.CV_I18N.setLang(next, { persist: true, userInitiated: true });
-  };
+/* Switch de 3 posições para idioma PT / EN / ES */
+const LANG_ORDER = ["pt", "en", "es"];
 
-  const btnLang = document.getElementById("btn-lang-toggle");
-  const btnLangMobile = document.getElementById("btn-lang-toggle-mobile");
-  if (btnLang) btnLang.addEventListener("click", toggleLang);
-  if (btnLangMobile) btnLangMobile.addEventListener("click", toggleLang);
+function updateLangSwitchUI(lang) {
+  const t = getStrings();
+  const activeIdx = Math.max(0, LANG_ORDER.indexOf(lang));
+  document.querySelectorAll(".lang-switch").forEach((sw) => {
+    sw.setAttribute("data-active-index", String(activeIdx));
+    sw.setAttribute("aria-label", t.langSwitchAria);
+    sw.querySelectorAll("[data-lang-option]").forEach((btn) => {
+      const isActive = btn.getAttribute("data-lang-option") === lang;
+      btn.classList.toggle("is-active", isActive);
+      btn.setAttribute("aria-pressed", String(isActive));
+    });
+  });
+}
+
+function initLanguageSwitcher() {
+  document.querySelectorAll(".lang-switch [data-lang-option]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-lang-option");
+      if (!target || target === getLang()) return;
+      window.CV_I18N.setLang(target, { persist: true, userInitiated: true });
+    });
+  });
 
   document.addEventListener("cv:langchange", (event) => {
     renderFullApp(true);
@@ -826,7 +832,7 @@ function initAccordions() {
 /* Inicialização principal */
 document.addEventListener("DOMContentLoaded", () => {
   if (typeof window.CV_I18N === "undefined" || !getData()) {
-    console.error("Dados ou módulo i18n não encontrados. Verifique o carregamento de data.js, data-en.js e i18n.js antes de app.js.");
+    console.error("Dados ou módulo i18n não encontrados. Verifique o carregamento de data.js, data-en.js, data-es.js e i18n.js antes de app.js.");
     return;
   }
 

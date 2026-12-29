@@ -31,14 +31,12 @@
       </nav>
 
       <div class="nav-actions">
-        <button type="button" class="icon-btn" id="btn-lang-toggle" aria-label="Switch to English">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="2" y1="12" x2="22" y2="12"></line>
-            <path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"></path>
-          </svg>
-          <span class="btn-label" id="lang-toggle-label">EN</span>
-        </button>
+        <div class="lang-switch" id="lang-switch" role="group" aria-label="Selecionar idioma" data-active-index="0">
+          <span class="lang-switch-thumb" aria-hidden="true"></span>
+          <button type="button" class="lang-switch-btn is-active" data-lang-option="pt" aria-pressed="true" aria-label="Português">PT</button>
+          <button type="button" class="lang-switch-btn" data-lang-option="en" aria-pressed="false" aria-label="English">EN</button>
+          <button type="button" class="lang-switch-btn" data-lang-option="es" aria-pressed="false" aria-label="Español">ES</button>
+        </div>
 
         <button type="button" class="icon-btn sum-hide-mobile" id="btn-view-toggle" aria-label="Ver versão resumida">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -85,9 +83,12 @@
     <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
       <ul id="mobile-nav-links"></ul>
       <div class="mobile-drawer-actions">
-        <button type="button" class="icon-btn" id="btn-lang-toggle-mobile" aria-label="Switch to English">
-          <span id="lang-toggle-label-mobile">English</span>
-        </button>
+        <div class="lang-switch lang-switch-mobile" id="lang-switch-mobile" role="group" aria-label="Selecionar idioma" data-active-index="0">
+          <span class="lang-switch-thumb" aria-hidden="true"></span>
+          <button type="button" class="lang-switch-btn is-active" data-lang-option="pt" aria-pressed="true" aria-label="Português">PT</button>
+          <button type="button" class="lang-switch-btn" data-lang-option="en" aria-pressed="false" aria-label="English">EN</button>
+          <button type="button" class="lang-switch-btn" data-lang-option="es" aria-pressed="false" aria-label="Español">ES</button>
+        </div>
         <button type="button" class="icon-btn" id="btn-view-toggle-mobile">
           Ver versão resumida
         </button>
@@ -145,6 +146,7 @@
 
   <script src="./statics/data.js"></script>
   <script src="./statics/data-en.js"></script>
+  <script src="./statics/data-es.js"></script>
   <script src="./statics/i18n.js"></script>
   <script src="./statics/app.js"></script>
   <script src="./statics/summary.js"></script>
